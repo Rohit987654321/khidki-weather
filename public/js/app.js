@@ -54,28 +54,30 @@ async function select(item) {
   setLoading('places', 'Finding places nearby…');
   const where = isState ? item.state : `${item.name} ${item.state ?? ''}`.trim();
 
-  const [w, places, news] = await Promise.allSettled([
-    api.weather(item.lat, item.lon), api.places(item.lat, item.lon), placeNews(where),
-  ]);
-  if (id !== current) return;
+  // Each panel draws as soon as its own data arrives, so a slow service never holds up the weather.
+  const live = () => id === current;
+  const weatherP = api.weather(item.lat, item.lon);
+  const placesP = api.places(item.lat, item.lon);
 
-  let kind = 'outdoor';
-  if (w.status === 'fulfilled') {
-    const c = w.value.current;
-    renderWeather(item, w.value);
-    kind = c.precipProb >= 60 || c.temp >= 36 || c.temp <= 6 || c.code >= 51 ? 'indoor' : 'outdoor';
+  weatherP.then((w) => {
+    if (!live()) return;
+    const c = w.current;
+    renderWeather(item, w);
     setTimeOfDay(map, c.isDay);
     onWeather(c);
-  } else {
-    setLoading('weather', 'Weather unavailable right now.');
-  }
-  if (places.status === 'fulfilled') {
-    renderPlaces(places.value, kind, fly);
-    if (!isState) setPins(map, places.value.filter((p) => p.tag !== 'nearby').slice(0, 8), fly);
-  } else {
-    setLoading('places', 'Places unavailable right now.');
-  }
-  renderNews(news.status === 'fulfilled' ? news.value : null);
+  }, () => { if (live()) setLoading('weather', 'Weather unavailable right now.'); });
+
+  placesP.then(async (places) => {
+    // "Good now" badges need today's indoor/outdoor call; wait briefly for the weather, never fail on it.
+    const w = await weatherP.catch(() => null);
+    if (!live()) return;
+    const c = w?.current;
+    const kind = c && (c.precipProb >= 60 || c.temp >= 36 || c.temp <= 6 || c.code >= 51) ? 'indoor' : 'outdoor';
+    renderPlaces(places, kind, fly);
+    if (!isState) setPins(map, places.filter((p) => p.tag !== 'nearby').slice(0, 8), fly);
+  }, () => { if (live()) setLoading('places', 'Places unavailable right now.'); });
+
+  placeNews(where).then((news) => { if (live()) renderNews(news); }, () => { if (live()) renderNews(null); });
 }
 
 // News about weather, travel and events first; plain place news if that is too thin.
