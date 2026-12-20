@@ -35,6 +35,8 @@ const stateRanking = ttlCache((s) => rank(s.places.map((p) => ({
   name: parsePlace(p).name, ...coordsOf(`wiki:${parsePlace(p).wiki}`), landmarks: [p],
 }))), 10 * 60 * 1000);
 
+// For the host's uptime checks: answers instantly, no outside calls.
+app.get('/health', (req, res) => res.send('ok'));
 app.get('/api/search', route((req) => search(String(req.query.q ?? ''))));
 app.get('/api/weather', route((req) => { const { lat, lon } = latLon(req.query); return getWeather(lat, lon); }));
 app.get('/api/bihar', route(() => biharRanking('bihar')));

@@ -66,3 +66,11 @@ Terrarium (terrain).
   That file is included, so normal starts are instant. Delete it to rebuild it (takes about 2 minutes).
 - If a news, photo or weather service is down, only that panel says "unavailable"; the rest keeps working.
 - A real graphics card gives the smoothest 3D; on slow machines, turn the window effect off.
+
+## Put it online (Render, free)
+
+The repo includes `render.yaml`. Open
+https://render.com/deploy?repo=https://github.com/Rohit987654321/khidki-weather
+sign in with GitHub, and click **Deploy**. Render gives you a public `https://….onrender.com` address and
+redeploys on every push to `main`. On the free plan the site sleeps after 15 minutes without visitors;
+the next visit takes about a minute to wake it.

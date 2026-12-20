@@ -1,0 +1,10 @@
+# Render.com blueprint: one free Node web service built from this repo.
+services:
+  - type: web
+    name: khidki-weather
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
