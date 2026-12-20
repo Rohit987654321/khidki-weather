@@ -1,0 +1,165 @@
+import { api } from './api.js';
+import { initMap, flyToPlace, setPins, setTimeOfDay } from './map.js';
+import { renderWeather, renderRanking, renderPlaces, renderNews, setLoading, showMessage } from './ui.js';
+
+const map = initMap('map');
+window.khidkiMap = map; // handy for debugging in the browser console
+const BIHAR_VIEW = { lat: 25.7, lon: 85.6, zoom: 6.9, pitch: 48 };
+let rankingState = null; // which state's ranking is on screen
+let current = 0; // guards against an older search finishing after a newer one
+
+// ---- clock (IST) ----
+const clock = new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
+const tick = () => { document.getElementById('time').textContent = clock.format(new Date()); };
+tick(); setInterval(tick, 15000);
+
+// ---- loading a place ----
+const rankingCache = {}; // state -> ranked items (the server caches too; this avoids repaint flicker)
+
+// Shows the ranking strip for a state and resolves to its items (or [] if unavailable).
+async function showRanking(state) {
+  if (rankingState === state && rankingCache[state]) return rankingCache[state];
+  rankingState = state;
+  setLoading('ranking', `Checking the weather across ${state}…`);
+  try {
+    const items = rankingCache[state] ?? (state === 'Bihar' ? await api.bihar() : (await api.state(state)).items);
+    rankingCache[state] = items;
+    if (rankingState === state) {
+      renderRanking(`Best in ${state} right now`, items, (it) => select({ type: 'place', name: it.name, state, lat: it.lat, lon: it.lon }));
+    }
+    return items;
+  } catch (e) {
+    if (rankingState === state) setLoading('ranking', 'Ranking unavailable right now.');
+    return [];
+  }
+}
+
+async function select(item) {
+  const id = ++current;
+  document.getElementById('here').textContent = item.name;
+  const isState = item.type === 'state';
+  flyToPlace(map, isState ? (item.state === 'Bihar' ? BIHAR_VIEW : { lat: item.lat, lon: item.lon, zoom: 6.4, pitch: 50 }) : { lat: item.lat, lon: item.lon });
+  const ranking = item.state ? showRanking(item.state) : Promise.resolve([]);
+  const fly = (p) => flyToPlace(map, { lat: p.lat, lon: p.lon, zoom: 14.5, pitch: 66 });
+  if (isState) {
+    // Whole-state view: pin the best places to visit, not the landmarks of the capital.
+    ranking.then((items) => {
+      if (id === current) setPins(map, items.slice(0, 8), (it) => select({ type: 'place', name: it.name, state: item.state, lat: it.lat, lon: it.lon }));
+    });
+  }
+
+  setLoading('newsList', 'Loading news…');
+  setLoading('places', 'Finding places nearby…');
+  const where = isState ? item.state : `${item.name} ${item.state ?? ''}`.trim();
+
+  const [w, places, news] = await Promise.allSettled([
+    api.weather(item.lat, item.lon), api.places(item.lat, item.lon), placeNews(where),
+  ]);
+  if (id !== current) return;
+
+  let kind = 'outdoor';
+  if (w.status === 'fulfilled') {
+    const c = w.value.current;
+    renderWeather(item, w.value);
+    kind = c.precipProb >= 60 || c.temp >= 36 || c.temp <= 6 || c.code >= 51 ? 'indoor' : 'outdoor';
+    setTimeOfDay(map, c.isDay);
+    onWeather(c);
+  } else {
+    setLoading('weather', 'Weather unavailable right now.');
+  }
+  if (places.status === 'fulfilled') {
+    renderPlaces(places.value, kind, fly);
+    if (!isState) setPins(map, places.value.filter((p) => p.tag !== 'nearby').slice(0, 8), fly);
+  } else {
+    setLoading('places', 'Places unavailable right now.');
+  }
+  renderNews(news.status === 'fulfilled' ? news.value : null);
+}
+
+// News about weather, travel and events first; plain place news if that is too thin.
+async function placeNews(where) {
+  const focused = await api.news(`${where} (weather OR tourism OR travel OR festival OR temple OR fog OR rain)`);
+  if (focused.length >= 3) return focused;
+  const plain = await api.news(where);
+  return plain.length > focused.length ? plain : focused;
+}
+
+// Weather → window effect. Replaced by the glass layer in glass.js.
+let onWeather = () => {};
+export function setWeatherListener(fn) { onWeather = fn; }
+
+// ---- search ----
+const q = document.getElementById('q');
+const list = document.getElementById('suggest');
+let results = [];
+let active = -1;
+let debounce;
+
+function drawSuggestions() {
+  list.innerHTML = '';
+  results.forEach((r, i) => {
+    const li = document.createElement('li');
+    li.setAttribute('role', 'option');
+    li.setAttribute('aria-selected', String(i === active));
+    const where = r.type === 'state' ? 'state' : [r.district, r.state].filter(Boolean).filter((x) => x !== r.name).join(', ');
+    li.innerHTML = '<span></span><span class="kind"></span>';
+    li.children[0].textContent = r.name;
+    li.children[1].textContent = where || r.type;
+    li.addEventListener('mousedown', (e) => { e.preventDefault(); choose(r); });
+    list.append(li);
+  });
+  list.hidden = results.length === 0;
+}
+
+function choose(r) {
+  list.hidden = true;
+  q.value = r.name;
+  q.blur();
+  select(r);
+}
+
+async function lookup(text) {
+  try { return await api.search(text); } catch { return []; }
+}
+
+q.addEventListener('input', () => {
+  clearTimeout(debounce);
+  const text = q.value.trim();
+  if (text.length < 2) { results = []; drawSuggestions(); return; }
+  debounce = setTimeout(async () => {
+    const r = await lookup(text);
+    if (q.value.trim() !== text) return;
+    results = r; active = -1; drawSuggestions();
+  }, 250);
+});
+
+q.addEventListener('keydown', async (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (!results.length) return;
+    e.preventDefault();
+    active = (active + (e.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length;
+    drawSuggestions();
+  } else if (e.key === 'Escape') {
+    list.hidden = true;
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    clearTimeout(debounce);
+    const text = q.value.trim();
+    if (!text) return;
+    const r = active >= 0 ? results : await lookup(text);
+    const pick = r[Math.max(active, 0)];
+    if (pick) choose(pick); else { list.hidden = true; showMessage(`No place found in India for “${text}”.`); }
+  }
+});
+q.addEventListener('blur', () => { list.hidden = true; });
+
+// ---- news panel toggle ----
+document.getElementById('newsToggle').addEventListener('click', (e) => {
+  const panel = document.getElementById('news');
+  panel.classList.toggle('closed');
+  e.currentTarget.setAttribute('aria-expanded', String(!panel.classList.contains('closed')));
+});
+
+// ---- first load: India from above, then fly down to Bihar ----
+// Don't wait for map 'load' (it waits for every terrain tile); a flight can start before that.
+setTimeout(() => select({ type: 'state', name: 'Bihar', state: 'Bihar', lat: 25.594, lon: 85.137 }), 1500);

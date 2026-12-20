@@ -1,4 +1,5 @@
 import express from 'express';
+import { fileURLToPath } from 'node:url';
 import { BIHAR } from '../data/bihar.js';
 import { STATES } from '../data/states.js';
 import { parsePlace } from '../data/parse.js';
@@ -13,7 +14,10 @@ const PORT = process.env.PORT || 3000;
 const app = express();
 const ready = resolveAll().then((c) => console.log(`[startup] ${Object.keys(c).length} places located`));
 
-app.use(express.static(new URL('../public', import.meta.url).pathname));
+app.use(express.static(fileURLToPath(new URL('../public', import.meta.url))));
+// Map and 3D libraries are served locally so the demo does not depend on a CDN.
+app.use('/vendor/maplibre', express.static(fileURLToPath(new URL('../node_modules/maplibre-gl/dist', import.meta.url))));
+app.use('/vendor/three', express.static(fileURLToPath(new URL('../node_modules/three/build', import.meta.url))));
 
 const route = (fn) => async (req, res) => {
   try { await ready; res.json(await fn(req)); }
