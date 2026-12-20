@@ -1,9 +1,9 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { BIHAR } from '../data/bihar.js';
-import { STATES } from '../data/states.js';
 import { parsePlace } from '../data/parse.js';
-import { resolveAll, coordsOf, search } from './geocode.js';
+import { resolveAll, coordsOf, search, findState } from './geocode.js';
+import { route as wrap, latLon, bad } from './route.js';
 import { getWeather, getWeatherBatch } from './weather.js';
 import { getPlaces } from './places.js';
 import { getNews } from './news.js';
@@ -19,16 +19,7 @@ app.use(express.static(fileURLToPath(new URL('../public', import.meta.url))));
 app.use('/vendor/maplibre', express.static(fileURLToPath(new URL('../node_modules/maplibre-gl/dist', import.meta.url))));
 app.use('/vendor/three', express.static(fileURLToPath(new URL('../node_modules/three/build', import.meta.url))));
 
-const route = (fn) => async (req, res) => {
-  try { await ready; res.json(await fn(req)); }
-  catch (e) { console.warn(`[${req.path}] ${e.message}`); res.status(e.status ?? 502).json({ error: e.message }); }
-};
-const bad = (msg) => Object.assign(new Error(msg), { status: 400 });
-function latLon(q) {
-  const lat = Number(q.lat), lon = Number(q.lon);
-  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) throw bad('lat and lon are required numbers');
-  return { lat, lon };
-}
+const route = (fn) => wrap(ready, fn);
 
 async function rank(entries) {
   const located = entries.filter((e) => e.lat != null);
@@ -43,12 +34,6 @@ const biharRanking = ttlCache(() => rank(BIHAR.map((d) => ({
 const stateRanking = ttlCache((s) => rank(s.places.map((p) => ({
   name: parsePlace(p).name, ...coordsOf(`wiki:${parsePlace(p).wiki}`), landmarks: [p],
 }))), 10 * 60 * 1000);
-
-export function findState(name) {
-  const n = String(name).toLowerCase().trim();
-  return STATES.find((s) => s.state.toLowerCase() === n)
-    ?? STATES.find((s) => n && (n.includes(s.state.toLowerCase()) || s.state.toLowerCase().includes(n)));
-}
 
 app.get('/api/search', route((req) => search(String(req.query.q ?? ''))));
 app.get('/api/weather', route((req) => { const { lat, lon } = latLon(req.query); return getWeather(lat, lon); }));

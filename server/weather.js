@@ -1,5 +1,6 @@
 import { fetchJson } from './http.js';
 import { ttlCache } from './cache.js';
+import { placeKindFor } from './score.js';
 
 const CURRENT = 'temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day';
 const BASE = 'https://api.open-meteo.com/v1/forecast';
@@ -9,7 +10,7 @@ export function toCurrent(json) {
   const times = json.hourly?.time ?? [];
   const probs = json.hourly?.precipitation_probability ?? [];
   const start = times.findIndex((t) => t >= c.time.slice(0, 13));
-  const next = start < 0 ? [] : probs.slice(start, start + 24);
+  const next = start < 0 ? [] : probs.slice(start, start + 12); // the next 12 hours: what matters for going out today
   return {
     temp: c.temperature_2m,
     apparent: c.apparent_temperature,
@@ -23,14 +24,13 @@ export function toCurrent(json) {
 
 const r1 = (n) => Math.round(n * 100) / 100;
 
-const fullCached = ttlCache(async (lat, lon) => {
-  const url = `${BASE}?latitude=${lat}&longitude=${lon}&current=${CURRENT}&hourly=precipitation_probability,temperature_2m,weather_code`
-    + `&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=Asia%2FKolkata&forecast_days=7`;
-  const j = await fetchJson(url);
+// Full forecast for one place, plus the server's indoor/outdoor call so the page uses the same rule.
+export function summarize(j) {
   const now = toCurrent(j);
   const start = Math.max(0, j.hourly.time.findIndex((t) => t >= j.current.time.slice(0, 13)));
   return {
     current: now,
+    kind: placeKindFor(now),
     hourly: j.hourly.time.slice(start, start + 24).map((t, i) => ({
       time: t, temp: j.hourly.temperature_2m[start + i], code: j.hourly.weather_code[start + i], rain: j.hourly.precipitation_probability[start + i],
     })),
@@ -39,7 +39,10 @@ const fullCached = ttlCache(async (lat, lon) => {
     })),
     sunrise: j.daily.sunrise[0], sunset: j.daily.sunset[0],
   };
-}, 10 * 60 * 1000);
+}
+
+const fullCached = ttlCache(async (lat, lon) => summarize(await fetchJson(`${BASE}?latitude=${lat}&longitude=${lon}&current=${CURRENT}&hourly=precipitation_probability,temperature_2m,weather_code`
+  + `&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=Asia%2FKolkata&forecast_days=7`)), 10 * 60 * 1000);
 
 export const getWeather = (lat, lon) => fullCached(`${r1(lat)},${r1(lon)}`, r1(lat), r1(lon));
 

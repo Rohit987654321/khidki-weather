@@ -24,3 +24,6 @@ const PRESETS = {
 };
 // ?fx=rain etc. for demos and testing; null if unknown.
 export const fxPreset = (name) => (PRESETS[name] ? fxFor(PRESETS[name]) : null);
+
+// When the weather is unknown: plain overcast glass, dark only if it is night in India (hour 0-23, IST).
+export const neutralFx = (hourIST) => fxFor({ code: 3, isDay: hourIST >= 6 && hourIST < 18 });

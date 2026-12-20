@@ -13,7 +13,8 @@ export function parseRss(xml) {
     const title = cut > 0 ? full.slice(0, cut) : full;
     const source = (typeof it.source === 'string' && it.source) || (cut > 0 ? full.slice(cut + 3) : '');
     const d = new Date(it.pubDate);
-    return { title, source, link: String(it.link ?? ''), time: isNaN(d) ? null : d.toISOString() };
+    const link = String(it.link ?? '');
+    return { title, source, link: /^https?:\/\//i.test(link) ? link : '', time: isNaN(d) ? null : d.toISOString() };
   });
 }
 

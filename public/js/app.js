@@ -1,7 +1,7 @@
 import { api } from './api.js';
 import { initMap, flyToPlace, setPins, setTimeOfDay } from './map.js';
 import { initGlass } from './glass.js';
-import { fxFor, fxPreset } from './fx.js';
+import { fxFor, fxPreset, neutralFx } from './fx.js';
 import { renderWeather, renderRanking, renderPlaces, renderNews, setLoading, showMessage } from './ui.js';
 
 const map = initMap('map');
@@ -62,17 +62,20 @@ async function select(item) {
   weatherP.then((w) => {
     if (!live()) return;
     const c = w.current;
-    renderWeather(item, w);
+    renderWeather(isState && item.capital ? { name: item.capital, state: item.state } : item, w);
     setTimeOfDay(map, c.isDay);
     onWeather(c);
-  }, () => { if (live()) setLoading('weather', 'Weather unavailable right now.'); });
+  }, () => {
+    if (!live()) return;
+    setLoading('weather', 'Weather unavailable right now.');
+    onWeather(null);
+  });
 
   placesP.then(async (places) => {
     // "Good now" badges need today's indoor/outdoor call; wait briefly for the weather, never fail on it.
     const w = await weatherP.catch(() => null);
     if (!live()) return;
-    const c = w?.current;
-    const kind = c && (c.precipProb >= 60 || c.temp >= 36 || c.temp <= 6 || c.code >= 51) ? 'indoor' : 'outdoor';
+    const kind = w?.kind ?? 'outdoor';
     renderPlaces(places, kind, fly);
     if (!isState) setPins(map, places.filter((p) => p.tag !== 'nearby').slice(0, 8), fly);
   }, () => { if (live()) setLoading('places', 'Places unavailable right now.'); });
@@ -94,8 +97,11 @@ let glass = null;
 try { glass = initGlass(document.getElementById('glass')); } catch (e) { console.warn('Window effect unavailable:', e.message); }
 const forced = fxPreset(new URLSearchParams(location.search).get('fx'));
 if (glass && forced) glass.set(forced);
+const istHour = () => Number(new Intl.DateTimeFormat('en-IN', { hour: 'numeric', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date())) % 24;
+// c = current weather, or null when it could not be loaded.
 function onWeather(c) {
-  if (glass && !forced) glass.set(fxFor({ code: c.code, isDay: c.isDay, humidity: c.humidity }));
+  if (!glass || forced) return;
+  glass.set(c ? fxFor({ code: c.code, isDay: c.isDay, humidity: c.humidity }) : neutralFx(istHour()));
 }
 const fxBtn = document.getElementById('fxToggle');
 if (!glass) fxBtn.hidden = true;
@@ -136,8 +142,9 @@ function choose(r) {
   select(r);
 }
 
+// Resolves to a list of places, or null when the search service is down.
 async function lookup(text) {
-  try { return await api.search(text); } catch { return []; }
+  try { return await api.search(text); } catch { return null; }
 }
 
 q.addEventListener('input', () => {
@@ -146,8 +153,9 @@ q.addEventListener('input', () => {
   if (text.length < 2) { results = []; drawSuggestions(); return; }
   debounce = setTimeout(async () => {
     const r = await lookup(text);
-    if (q.value.trim() !== text) return;
-    results = r; active = -1; drawSuggestions();
+    // Skip if the text changed or the user already picked a place (focus left the box).
+    if (q.value.trim() !== text || document.activeElement !== q) return;
+    results = r ?? []; active = -1; drawSuggestions();
   }, 250);
 });
 
@@ -165,8 +173,10 @@ q.addEventListener('keydown', async (e) => {
     const text = q.value.trim();
     if (!text) return;
     const r = active >= 0 ? results : await lookup(text);
+    list.hidden = true;
+    if (r === null) { showMessage('Search is unavailable right now. Please try again in a moment.'); return; }
     const pick = r[Math.max(active, 0)];
-    if (pick) choose(pick); else { list.hidden = true; showMessage(`No place found in India for “${text}”.`); }
+    if (pick) choose(pick); else showMessage(`No place found in India for “${text}”.`);
   }
 });
 q.addEventListener('blur', () => { list.hidden = true; });
@@ -180,4 +190,4 @@ document.getElementById('newsToggle').addEventListener('click', (e) => {
 
 // ---- first load: India from above, then fly down to Bihar ----
 // Don't wait for map 'load' (it waits for every terrain tile); a flight can start before that.
-setTimeout(() => select({ type: 'state', name: 'Bihar', state: 'Bihar', lat: 25.594, lon: 85.137 }), 1500);
+setTimeout(() => select({ type: 'state', name: 'Bihar', state: 'Bihar', capital: 'Patna', lat: 25.594, lon: 85.137 }), 1500);

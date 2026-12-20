@@ -24,3 +24,8 @@ test('caps at 8 items', () => {
   const many = '<rss><channel>' + '<item><title>t - s</title><link>l</link><pubDate>Fri, 18 Dec 2026 08:00:00 GMT</pubDate></item>'.repeat(12) + '</channel></rss>';
   assert.equal(parseRss(many).length, 8);
 });
+
+test('links that are not http(s) are dropped', () => {
+  const bad = '<rss><channel><item><title>x - y</title><link>javascript:alert(1)</link><pubDate>Fri, 18 Dec 2026 08:00:00 GMT</pubDate></item></channel></rss>';
+  assert.equal(parseRss(bad)[0].link, '');
+});

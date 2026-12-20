@@ -129,7 +129,7 @@ export async function search(q) {
   const out = [];
   for (const s of STATES) {
     const c = coords[`wiki:${s.capital}`];
-    if (c && s.state.toLowerCase().startsWith(ql)) out.push({ type: 'state', name: s.state, state: s.state, ...c });
+    if (c && s.state.toLowerCase().startsWith(ql)) out.push({ type: 'state', name: s.state, state: s.state, capital: parsePlace(`x:${s.capital}`).name, ...c });
   }
   for (const d of BIHAR) {
     const c = coords[`geo:${d.district}`];
@@ -142,7 +142,19 @@ export async function search(q) {
         if (out.some((o) => o.name.toLowerCase() === h.name.toLowerCase())) continue;
         out.push({ type: 'place', name: h.name, state: h.admin1 ?? '', district: h.admin2 ?? '', lat: h.latitude, lon: h.longitude });
       }
-    } catch (e) { console.warn(`[search] ${e.message}`); }
+    } catch (e) {
+      console.warn(`[search] ${e.message}`);
+      // Say the search is down rather than pretending the place does not exist.
+      if (!out.length) throw Object.assign(new Error('Search is unavailable right now'), { status: 502 });
+    }
   }
   return out.slice(0, 8);
+}
+
+// 'Kerala', 'kerala' or Open-Meteo's 'National Capital Territory of Delhi' -> the state entry.
+export function findState(name) {
+  const n = String(name).toLowerCase().trim();
+  if (!n) return undefined;
+  return STATES.find((s) => s.state.toLowerCase() === n)
+    ?? STATES.find((s) => n.includes(s.state.toLowerCase()) || s.state.toLowerCase().includes(n));
 }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fxFor, fxPreset } from '../public/js/fx.js';
+import { fxFor, fxPreset, neutralFx } from '../public/js/fx.js';
 
 test('fog at night keeps both fog and night', () => {
   const f = fxFor({ code: 45, isDay: false });
@@ -36,4 +36,11 @@ test('debug presets', () => {
   assert.equal(fxPreset('night').night, 1);
   assert.equal(fxPreset('storm').storm, 1);
   assert.equal(fxPreset('nonsense'), null);
+});
+
+test('neutral effect when weather is unknown: no weather, night by Indian clock', () => {
+  const n = neutralFx(22);
+  assert.equal(n.night, 1);
+  assert.equal(n.rain + n.fog + n.snow + n.sun + n.storm, 0);
+  assert.equal(neutralFx(12).night, 0);
 });

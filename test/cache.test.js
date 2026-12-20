@@ -22,3 +22,12 @@ test('failed calls are not cached', async () => {
   await assert.rejects(get('k'));
   assert.equal(calls, 2);
 });
+
+test('expired entries are swept instead of kept forever', async () => {
+  const get = ttlCache(async (x) => x, 10);
+  for (const k of ['a', 'b', 'c', 'd']) await get(k);
+  assert.equal(get.size, 4);
+  await sleep(20);
+  await get('z');
+  assert.equal(get.size, 1);
+});

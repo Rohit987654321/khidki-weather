@@ -27,7 +27,7 @@ export function renderWeather(place, w) {
       <span>Feels like<b>${Math.round(c.apparent)}°</b></span>
       <span>Humidity<b>${c.humidity}%</b></span>
       <span>Wind<b>${Math.round(c.wind)} km/h</b></span>
-      <span>Rain, next 24h<b>${c.precipProb}%</b></span>
+      <span>Rain, next 12h<b>${c.precipProb}%</b></span>
     </div>
     <div class="w-hours">${hours}</div>
     <div class="w-days">${days}</div>`;

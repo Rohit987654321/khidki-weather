@@ -25,7 +25,7 @@ Run the tests with `npm test`.
 - **3D fly-in**: satellite imagery with real terrain; every search flies and tilts the camera to the place, then slowly drifts.
 - **Window effect**: a WebGL shader over the map, driven by the live weather code.
 - **Best in Bihar right now**: live weather for all 38 districts, ranked by a comfort score
-  (temperature, humidity, wind, rain chance, fog), each with a suggested landmark. Rainy or
+  (temperature, humidity, wind, rain chance over the next 12 hours, fog), each with a suggested landmark. Rainy or
   very hot/cold weather suggests indoor places (museums, temples); pleasant weather suggests outdoor ones.
 - **Every state and UT**: search a state (e.g. "Kerala") to rank its best-known destinations the same way.
   Search any district or town to see its weather, places nearby and its state's ranking.
