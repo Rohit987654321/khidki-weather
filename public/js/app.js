@@ -1,5 +1,7 @@
 import { api } from './api.js';
 import { initMap, flyToPlace, setPins, setTimeOfDay } from './map.js';
+import { initGlass } from './glass.js';
+import { fxFor, fxPreset } from './fx.js';
 import { renderWeather, renderRanking, renderPlaces, renderNews, setLoading, showMessage } from './ui.js';
 
 const map = initMap('map');
@@ -84,9 +86,23 @@ async function placeNews(where) {
   return plain.length > focused.length ? plain : focused;
 }
 
-// Weather → window effect. Replaced by the glass layer in glass.js.
-let onWeather = () => {};
-export function setWeatherListener(fn) { onWeather = fn; }
+// ---- window glass ----
+// ?fx=rain|drizzle|storm|fog|fognight|snow|clear|cloudy|night forces an effect for demos.
+let glass = null;
+try { glass = initGlass(document.getElementById('glass')); } catch (e) { console.warn('Window effect unavailable:', e.message); }
+const forced = fxPreset(new URLSearchParams(location.search).get('fx'));
+if (glass && forced) glass.set(forced);
+function onWeather(c) {
+  if (glass && !forced) glass.set(fxFor({ code: c.code, isDay: c.isDay, humidity: c.humidity }));
+}
+const fxBtn = document.getElementById('fxToggle');
+if (!glass) fxBtn.hidden = true;
+fxBtn.addEventListener('click', () => {
+  const on = fxBtn.getAttribute('aria-pressed') !== 'true';
+  fxBtn.setAttribute('aria-pressed', String(on));
+  fxBtn.textContent = on ? 'Window on' : 'Window off';
+  glass?.setEnabled(on);
+});
 
 // ---- search ----
 const q = document.getElementById('q');
