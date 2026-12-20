@@ -29,15 +29,19 @@ async function politeJson(url) {
   }
 }
 
+// Returns { found: {title: {lat, lon}}, answered: Set of titles Wikipedia actually answered for }.
 async function wikiCoords(titles) {
   const found = {};
+  const answered = new Set();
   for (let i = 0; i < titles.length; i += 50) {
     const chunk = titles.slice(i, i + 50);
     if (i) await sleep(1000);
-    try { Object.assign(found, await wikiChunk(chunk)); }
-    catch (e) { console.warn(`[geocode] Wikipedia batch ${i / 50 + 1}: ${e.message}`); }
+    try {
+      Object.assign(found, await wikiChunk(chunk));
+      chunk.forEach((t) => answered.add(t));
+    } catch (e) { console.warn(`[geocode] Wikipedia batch ${i / 50 + 1}: ${e.message}`); }
   }
-  return found;
+  return { found, answered };
 }
 
 async function wikiChunk(chunk) {
@@ -78,34 +82,43 @@ export function allWikiTitles() {
 }
 
 // Resolve coordinates for every bundled name once; cached in data/coords.json.
-export async function resolveAll() {
-  try { coords = JSON.parse(await readFile(FILE, 'utf8')); } catch { coords = {}; }
-  const missingHq = BIHAR.filter((d) => !coords[`geo:${d.district}`]);
+// A name the services answered "not found" for is saved as null, so later starts skip it.
+// A name that failed because of a network error is left out, so it is retried next start.
+export async function resolveAll(file = FILE) {
+  try { coords = JSON.parse(await readFile(file, 'utf8')); } catch { coords = {}; }
+  const known = (key) => key in coords;
+  const missingHq = BIHAR.filter((d) => !known(`geo:${d.district}`));
+  const hqAnswered = new Set();
   for (let i = 0; i < missingHq.length; i += 3) {
     await Promise.all(missingHq.slice(i, i + 3).map(async (d) => {
       try {
         const c = await geocodeName(d.hq, 'Bihar');
+        hqAnswered.add(d.district);
         if (c) coords[`geo:${d.district}`] = c;
       } catch (e) { console.warn(`[geocode] ${d.district}: ${e.message}`); }
     }));
   }
-  const hqLeft = BIHAR.filter((d) => !coords[`geo:${d.district}`]);
+  const hqLeft = missingHq.filter((d) => !coords[`geo:${d.district}`]);
   if (hqLeft.length) {
-    const found = await wikiCoords(hqLeft.map((d) => d.hq));
+    const { found, answered } = await wikiCoords(hqLeft.map((d) => d.hq));
     for (const d of hqLeft) {
       if (found[d.hq]) coords[`geo:${d.district}`] = found[d.hq];
-      else console.warn(`[geocode] no location for district ${d.district} (${d.hq})`);
+      else {
+        console.warn(`[geocode] no location for district ${d.district} (${d.hq})`);
+        if (hqAnswered.has(d.district) && answered.has(d.hq)) coords[`geo:${d.district}`] = null;
+      }
     }
   }
-  const missingWiki = allWikiTitles().filter((t) => !coords[`wiki:${t}`]);
+  const missingWiki = allWikiTitles().filter((t) => !known(`wiki:${t}`));
   if (missingWiki.length) {
-    const found = await wikiCoords(missingWiki);
+    const { found, answered } = await wikiCoords(missingWiki);
     for (const t of missingWiki) {
       if (found[t]) coords[`wiki:${t}`] = found[t];
-      else console.warn(`[geocode] no Wikipedia coordinates for "${t}"`);
+      else if (answered.has(t)) { coords[`wiki:${t}`] = null; console.warn(`[geocode] no Wikipedia coordinates for "${t}"`); }
     }
   }
-  await writeFile(FILE, JSON.stringify(coords, null, 1));
+  try { await writeFile(file, JSON.stringify(coords, null, 1)); }
+  catch (e) { console.warn(`[geocode] could not save ${file}: ${e.message}`); }
   return coords;
 }
 

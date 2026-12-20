@@ -12,7 +12,7 @@ import { ttlCache } from './cache.js';
 
 const PORT = process.env.PORT || 3000;
 const app = express();
-const ready = resolveAll().then((c) => console.log(`[startup] ${Object.keys(c).length} places located`));
+const ready = resolveAll().then((c) => console.log(`[startup] ${Object.values(c).filter(Boolean).length} places located`));
 
 app.use(express.static(fileURLToPath(new URL('../public', import.meta.url))));
 // Map and 3D libraries are served locally so the demo does not depend on a CDN.
