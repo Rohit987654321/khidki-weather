@@ -44,17 +44,22 @@ The **Window on/off** button at the top right hides the effect.
 
 ```
 server/          Node + Express API (no database; results are cached in memory)
-  index.js       routes: /api/search, /api/weather, /api/bihar, /api/state/:name, /api/places, /api/news
-  score.js       comfort score and "indoor or outdoor today?"
-  weather.js     Open-Meteo forecast, single place and batched
-  geocode.js     finds coordinates for all bundled places once (saved in data/coords.json)
+  index.js       routes: /api/search, /api/bihar, /api/state/:name, /api/places, /api/news, /health
+  geocode.js     finds coordinates for all bundled places once (saved in data/coords.json); search
   places.js      curated + Wikipedia nearby places with photos
   news.js        Google News RSS parsing
+shared/          pure code used by both the server and the browser
+  score.js       comfort score and "indoor or outdoor today?"
+  rank.js        ranks places best-first
+  forecast.js    Open-Meteo addresses and parsing
 data/            38 Bihar districts and 36 states/UTs with tagged tourist places
 public/          the website: MapLibre GL map, Three.js glass shader, plain HTML/CSS/JS
 test/            unit tests (node:test)
 docs/            design and plan
 ```
+
+The weather is fetched from Open-Meteo by each visitor's browser, not by the server: hosted servers
+share an IP address, and Open-Meteo's free limit blocks shared addresses.
 
 No API keys are needed. Data and imagery: Open-Meteo (weather, geocoding), Wikipedia and Wikidata
 (places, photos, coordinates), Google News (headlines), Esri World Imagery (satellite), Mapzen/AWS

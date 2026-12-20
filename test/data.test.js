@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BIHAR } from '../data/bihar.js';
 import { STATES } from '../data/states.js';
-import { parsePlace } from '../data/parse.js';
+import { parsePlace } from '../shared/parse.js';
 
 const TAGS = new Set(['outdoor', 'indoor', 'water', 'hill']);
 

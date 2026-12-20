@@ -1,14 +1,11 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { BIHAR } from '../data/bihar.js';
-import { parsePlace } from '../data/parse.js';
+import { parsePlace } from '../shared/parse.js';
 import { resolveAll, coordsOf, search, findState } from './geocode.js';
 import { route as wrap, latLon, bad } from './route.js';
-import { getWeather, getWeatherBatch } from './weather.js';
 import { getPlaces } from './places.js';
 import { getNews } from './news.js';
-import { rankEntry } from './rank.js';
-import { ttlCache } from './cache.js';
 
 const PORT = process.env.PORT || 3000;
 const app = express();
@@ -17,35 +14,27 @@ const ready = resolveAll().then((c) => console.log(`[startup] ${Object.values(c)
 app.use(express.static(fileURLToPath(new URL('../public', import.meta.url))));
 // Map and 3D libraries are served locally so the demo does not depend on a CDN.
 app.use('/vendor/maplibre', express.static(fileURLToPath(new URL('../node_modules/maplibre-gl/dist', import.meta.url))));
+// Scoring, ranking and forecast parsing run in the browser too.
+app.use('/shared', express.static(fileURLToPath(new URL('../shared', import.meta.url))));
 app.use('/vendor/three', express.static(fileURLToPath(new URL('../node_modules/three/build', import.meta.url))));
 
 const route = (fn) => wrap(ready, fn);
 
-async function rank(entries) {
-  const located = entries.filter((e) => e.lat != null);
-  const weather = await getWeatherBatch(located);
-  return located.map((e, i) => rankEntry(e, weather[i])).sort((a, b) => b.score - a.score);
-}
+// Places to rank, with coordinates. The browser fetches their weather from Open-Meteo itself:
+// hosted servers share an IP address, which Open-Meteo's free limit blocks (HTTP 429).
+const located = (entries) => entries.filter((e) => e.lat != null);
 
-const biharRanking = ttlCache(() => rank(BIHAR.map((d) => ({
-  name: d.district, ...coordsOf(`geo:${d.district}`), landmarks: d.landmarks,
-}))), 10 * 60 * 1000);
+const biharEntries = () => located(BIHAR.map((d) => ({ name: d.district, ...coordsOf(`geo:${d.district}`), landmarks: d.landmarks })));
 
-const stateRanking = ttlCache((s) => rank(s.places.map((p) => ({
-  name: parsePlace(p).name, ...coordsOf(`wiki:${parsePlace(p).wiki}`), landmarks: [p],
-}))), 10 * 60 * 1000);
+const stateEntries = (s) => located(s.places.map((p) => ({ name: parsePlace(p).name, ...coordsOf(`wiki:${parsePlace(p).wiki}`), landmarks: [p] })));
 
-// For the host's uptime checks: answers instantly, no outside calls.
-app.get('/health', (req, res) => res.send('ok'));
 app.get('/api/search', route((req) => search(String(req.query.q ?? ''))));
-app.get('/api/weather', route((req) => { const { lat, lon } = latLon(req.query); return getWeather(lat, lon); }));
-app.get('/api/bihar', route(() => biharRanking('bihar')));
+app.get('/api/bihar', route(() => biharEntries()));
 app.get('/api/state/:name', route(async (req) => {
   const s = findState(req.params.name);
   if (!s) throw Object.assign(new Error('Unknown state'), { status: 404 });
   const center = coordsOf(`wiki:${s.capital}`);
-  const items = s.state === 'Bihar' ? await biharRanking('bihar') : await stateRanking(s.state, s);
-  return { state: s.state, center, items };
+  return { state: s.state, center, entries: s.state === 'Bihar' ? biharEntries() : stateEntries(s) };
 }));
 app.get('/api/places', route((req) => { const { lat, lon } = latLon(req.query); return getPlaces(lat, lon); }));
 app.get('/api/news', route((req) => {

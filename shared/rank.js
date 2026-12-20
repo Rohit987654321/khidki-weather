@@ -1,4 +1,4 @@
-import { parsePlace } from '../data/parse.js';
+import { parsePlace } from './parse.js';
 import { comfortScore, placeKindFor, reasonText } from './score.js';
 
 export function pickLandmark(landmarks, kind) {
@@ -17,3 +17,6 @@ export function rankEntry(entry, w) {
     score: comfortScore(w), kind, place, reason: reasonText(place, w),
   };
 }
+
+// entries[i] is ranked with weathers[i]; best first.
+export const rankAll = (entries, weathers) => entries.map((e, i) => rankEntry(e, weathers[i])).sort((a, b) => b.score - a.score);

@@ -2,7 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fetchJson } from './http.js';
 import { BIHAR } from '../data/bihar.js';
 import { STATES } from '../data/states.js';
-import { parsePlace } from '../data/parse.js';
+import { parsePlace } from '../shared/parse.js';
 
 const FILE = new URL('../data/coords.json', import.meta.url);
 const WIKI = 'https://en.wikipedia.org/w/api.php?format=json&formatversion=2';

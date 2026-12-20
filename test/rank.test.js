@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pickLandmark, rankEntry } from '../server/rank.js';
+import { pickLandmark, rankEntry } from '../shared/rank.js';
 
 const lm = ['outdoor:Golghar', 'indoor:Bihar Museum', 'water:Ganges'];
 

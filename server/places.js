@@ -3,7 +3,7 @@ import { ttlCache } from './cache.js';
 import { coordsOf } from './geocode.js';
 import { BIHAR } from '../data/bihar.js';
 import { STATES } from '../data/states.js';
-import { parsePlace } from '../data/parse.js';
+import { parsePlace } from '../shared/parse.js';
 
 const NOISE = /(railway|station|junction|halt|school|college|university|constituency|assembly|block|district|airport|hospital|institute|bank|stadium|road|police|court|office|panchayat|vidhan|lok sabha|ward|bus|company|limited|division|region|metropolitan|crossing|municipal|circle)/i;
 

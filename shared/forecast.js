@@ -1,9 +1,18 @@
-import { fetchJson } from './http.js';
-import { ttlCache } from './cache.js';
+// Open-Meteo forecast addresses and parsing. Shared by the browser (which fetches the weather,
+// so each visitor uses their own quota) and the tests. Pure: no fetching here.
 import { placeKindFor } from './score.js';
 
-const CURRENT = 'temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day';
 const BASE = 'https://api.open-meteo.com/v1/forecast';
+const CURRENT = 'temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day';
+const r2 = (n) => Math.round(n * 100) / 100;
+
+export const forecastUrl = (lat, lon) => `${BASE}?latitude=${r2(lat)}&longitude=${r2(lon)}&current=${CURRENT}`
+  + '&hourly=precipitation_probability,temperature_2m,weather_code'
+  + '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=Asia%2FKolkata&forecast_days=7';
+
+// Current weather for up to ~50 places in one request.
+export const batchUrl = (points) => `${BASE}?latitude=${points.map((p) => r2(p.lat)).join(',')}`
+  + `&longitude=${points.map((p) => r2(p.lon)).join(',')}&current=${CURRENT}&hourly=precipitation_probability&timezone=Asia%2FKolkata&forecast_days=2`;
 
 export function toCurrent(json) {
   const c = json.current;
@@ -22,9 +31,7 @@ export function toCurrent(json) {
   };
 }
 
-const r1 = (n) => Math.round(n * 100) / 100;
-
-// Full forecast for one place, plus the server's indoor/outdoor call so the page uses the same rule.
+// Full forecast for one place, plus the indoor/outdoor call the rankings use.
 export function summarize(j) {
   const now = toCurrent(j);
   const start = Math.max(0, j.hourly.time.findIndex((t) => t >= j.current.time.slice(0, 13)));
@@ -39,22 +46,4 @@ export function summarize(j) {
     })),
     sunrise: j.daily.sunrise[0], sunset: j.daily.sunset[0],
   };
-}
-
-const fullCached = ttlCache(async (lat, lon) => summarize(await fetchJson(`${BASE}?latitude=${lat}&longitude=${lon}&current=${CURRENT}&hourly=precipitation_probability,temperature_2m,weather_code`
-  + `&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=Asia%2FKolkata&forecast_days=7`)), 10 * 60 * 1000);
-
-export const getWeather = (lat, lon) => fullCached(`${r1(lat)},${r1(lon)}`, r1(lat), r1(lon));
-
-// Current weather for many points; Open-Meteo accepts comma-separated coordinates.
-export async function getWeatherBatch(points) {
-  const out = [];
-  for (let i = 0; i < points.length; i += 50) {
-    const chunk = points.slice(i, i + 50);
-    const lats = chunk.map((p) => r1(p.lat)).join(',');
-    const lons = chunk.map((p) => r1(p.lon)).join(',');
-    const j = await fetchJson(`${BASE}?latitude=${lats}&longitude=${lons}&current=${CURRENT}&hourly=precipitation_probability&timezone=Asia%2FKolkata&forecast_days=2`);
-    out.push(...[].concat(j).map(toCurrent));
-  }
-  return out;
 }

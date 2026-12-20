@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { toCurrent, summarize } from '../server/weather.js';
+import { toCurrent, summarize, forecastUrl, batchUrl } from '../shared/forecast.js';
+import { rankAll } from '../shared/rank.js';
 
 const hours = Array.from({ length: 16 }, (_, i) => `2026-12-20T${String(8 + i).padStart(2, '0')}:00`);
 const json = {
@@ -29,4 +30,22 @@ test('summarize adds the indoor/outdoor call the server ranks with', () => {
   assert.equal(summarize({ ...json, current: { ...json.current, temperature_2m: 2, apparent_temperature: 0, weather_code: 73 } }).kind, 'indoor');
   assert.equal(s.daily.length, 1);
   assert.equal(s.hourly[0].time, '2026-12-20T09:00');
+});
+
+test('Open-Meteo addresses: one place, and many places in one request', () => {
+  const one = new URL(forecastUrl(25.6123, 85.1456));
+  assert.equal(one.host, 'api.open-meteo.com');
+  assert.equal(one.searchParams.get('latitude'), '25.61');
+  assert.equal(one.searchParams.get('timezone'), 'Asia/Kolkata');
+  assert.match(one.searchParams.get('daily'), /temperature_2m_max/);
+  const many = new URL(batchUrl([{ lat: 25.6, lon: 85.1 }, { lat: 24.79, lon: 85 }]));
+  assert.equal(many.searchParams.get('latitude'), '25.6,24.79');
+  assert.equal(many.searchParams.get('longitude'), '85.1,85');
+});
+
+test('rankAll ranks entries best first using one weather reading each', () => {
+  const nice = { temp: 23, apparent: 23, humidity: 50, wind: 5, precipProb: 0, code: 0, isDay: true };
+  const foggy = { ...nice, code: 45 };
+  const out = rankAll([{ name: 'A', lat: 1, lon: 1, landmarks: ['outdoor:X'] }, { name: 'B', lat: 2, lon: 2, landmarks: ['outdoor:Y'] }], [foggy, nice]);
+  assert.deepEqual(out.map((r) => r.name), ['B', 'A']);
 });

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { comfortScore, placeKindFor, reasonText } from '../server/score.js';
+import { comfortScore, placeKindFor, reasonText } from '../shared/score.js';
 
 const nice = { temp: 24, apparent: 24, humidity: 50, wind: 8, precipProb: 0, code: 0 };
 
