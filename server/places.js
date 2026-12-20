@@ -27,13 +27,19 @@ const summary = ttlCache(async (title) => {
   return { extract: j.extract ?? '', image: j.thumbnail?.source ?? null, url: j.content_urls?.desktop?.page ?? null };
 }, 24 * 60 * 60 * 1000);
 
-const placesCached = ttlCache(async (lat, lon) => {
+// Wikipedia places near a point. Failures are not cached, so a busy Wikipedia is retried next time.
+const geosearch = ttlCache(async (lat, lon) => {
+  const j = await fetchJson(`https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=query&list=geosearch&gscoord=${lat}%7C${lon}&gsradius=10000&gslimit=30`);
+  return j.query?.geosearch ?? [];
+}, 24 * 60 * 60 * 1000);
+
+// Not cached as a whole: its pieces (geosearch, summaries) are, and only when they succeed.
+async function places(lat, lon) {
   const here = { lat, lon };
   const near = curated().map((p) => ({ ...p, km: km(here, p) })).filter((p) => p.km <= 60).sort((a, b) => a.km - b.km).slice(0, 6);
   let geo = [];
   try {
-    const j = await fetchJson(`https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=query&list=geosearch&gscoord=${lat}%7C${lon}&gsradius=10000&gslimit=30`);
-    geo = (j.query?.geosearch ?? [])
+    geo = (await geosearch(`${lat.toFixed(2)},${lon.toFixed(2)}`, lat, lon))
       .filter((g) => !NOISE.test(g.title) && !near.some((n) => n.wiki === g.title))
       .map((g) => ({ tag: 'nearby', wiki: g.title, name: g.title.replace(/\s*\(.*\)$/, ''), lat: g.lat, lon: g.lon, km: g.dist / 1000 }));
   } catch (e) { console.warn(`[places] geosearch: ${e.message}`); }
@@ -44,6 +50,6 @@ const placesCached = ttlCache(async (lat, lon) => {
   // Curated first, then places that have a photo.
   return withInfo.sort((a, b) => (a.tag === 'nearby') - (b.tag === 'nearby') || !a.image - !b.image || a.km - b.km)
     .map((p) => ({ ...p, km: Math.round(p.km * 10) / 10 }));
-}, 24 * 60 * 60 * 1000);
+}
 
-export const getPlaces = (lat, lon) => placesCached(`${lat.toFixed(2)},${lon.toFixed(2)}`, +lat.toFixed(3), +lon.toFixed(3));
+export const getPlaces = (lat, lon) => places(+lat.toFixed(3), +lon.toFixed(3));
