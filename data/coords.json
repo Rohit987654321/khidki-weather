@@ -1,0 +1,1414 @@
+{
+ "geo:Araria": {
+  "lat": 26.14934,
+  "lon": 87.51323
+ },
+ "geo:Aurangabad": {
+  "lat": 24.75204,
+  "lon": 84.3742
+ },
+ "geo:Arwal": {
+  "lat": 25.24281,
+  "lon": 84.66571
+ },
+ "geo:Banka": {
+  "lat": 24.88091,
+  "lon": 86.92257
+ },
+ "geo:Begusarai": {
+  "lat": 25.41853,
+  "lon": 86.13389
+ },
+ "geo:Bhagalpur": {
+  "lat": 25.24446,
+  "lon": 86.97183
+ },
+ "geo:Bhojpur": {
+  "lat": 25.55629,
+  "lon": 84.66335
+ },
+ "geo:Darbhanga": {
+  "lat": 26.15216,
+  "lon": 85.89707
+ },
+ "geo:Buxar": {
+  "lat": 25.57548,
+  "lon": 83.98043
+ },
+ "geo:East Champaran": {
+  "lat": 27.09833,
+  "lon": 84.54916
+ },
+ "geo:Gopalganj": {
+  "lat": 26.46734,
+  "lon": 84.44041
+ },
+ "geo:Gaya": {
+  "lat": 24.79686,
+  "lon": 85.00385
+ },
+ "geo:Jamui": {
+  "lat": 24.92606,
+  "lon": 86.22531
+ },
+ "geo:Kaimur": {
+  "lat": 25.04049,
+  "lon": 83.60749
+ },
+ "geo:Jehanabad": {
+  "lat": 25.21368,
+  "lon": 84.9871
+ },
+ "geo:Katihar": {
+  "lat": 25.53852,
+  "lon": 87.57044
+ },
+ "geo:Khagaria": {
+  "lat": 25.5022,
+  "lon": 86.46708
+ },
+ "geo:Kishanganj": {
+  "lat": 26.10224,
+  "lon": 87.95534
+ },
+ "geo:Madhepura": {
+  "lat": 25.92127,
+  "lon": 86.79271
+ },
+ "geo:Madhubani": {
+  "lat": 26.35367,
+  "lon": 86.07169
+ },
+ "geo:Munger": {
+  "lat": 25.37459,
+  "lon": 86.47455
+ },
+ "geo:Muzaffarpur": {
+  "lat": 26.12259,
+  "lon": 85.39055
+ },
+ "geo:Nalanda": {
+  "lat": 25.20084,
+  "lon": 85.52389
+ },
+ "geo:Nawada": {
+  "lat": 24.8867,
+  "lon": 85.54364
+ },
+ "geo:Patna": {
+  "lat": 25.59408,
+  "lon": 85.13563
+ },
+ "geo:Purnia": {
+  "lat": 25.77895,
+  "lon": 87.47422
+ },
+ "geo:Rohtas": {
+  "lat": 24.94942,
+  "lon": 84.01645
+ },
+ "geo:Saharsa": {
+  "lat": 25.87498,
+  "lon": 86.59611
+ },
+ "geo:Samastipur": {
+  "lat": 25.86222,
+  "lon": 85.77953
+ },
+ "geo:Saran": {
+  "lat": 25.78031,
+  "lon": 84.74709
+ },
+ "geo:Sheohar": {
+  "lat": 26.51393,
+  "lon": 85.29341
+ },
+ "geo:Sheikhpura": {
+  "lat": 25.13994,
+  "lon": 85.84096
+ },
+ "geo:Sitamarhi": {
+  "lat": 26.59357,
+  "lon": 85.4906
+ },
+ "geo:Supaul": {
+  "lat": 26.11527,
+  "lon": 86.59509
+ },
+ "geo:Siwan": {
+  "lat": 26.22096,
+  "lon": 84.35609
+ },
+ "geo:Vaishali": {
+  "lat": 25.68544,
+  "lon": 85.20981
+ },
+ "geo:West Champaran": {
+  "lat": 26.80229,
+  "lon": 84.50311
+ },
+ "geo:Lakhisarai": {
+  "lat": 25.16777778,
+  "lon": 86.09444444
+ },
+ "wiki:Forbesganj": {
+  "lat": 26.3,
+  "lon": 87.265
+ },
+ "wiki:Kosi River": {
+  "lat": 26.9104,
+  "lon": 87.1617
+ },
+ "wiki:Son River": {
+  "lat": 25.70583333,
+  "lon": 84.86222222
+ },
+ "wiki:Kurtha": {
+  "lat": 26.76,
+  "lon": 85.9
+ },
+ "wiki:Deo Sun Temple": {
+  "lat": 24.658791,
+  "lon": 84.437026
+ },
+ "wiki:Mandar Hill": {
+  "lat": 24.841165,
+  "lon": 87.035391
+ },
+ "wiki:Banka, Bihar": {
+  "lat": 24.88,
+  "lon": 86.92
+ },
+ "wiki:Kanwar Lake Bird Sanctuary": {
+  "lat": 25.61,
+  "lon": 86.14
+ },
+ "wiki:Vikramashila": {
+  "lat": 25.3244,
+  "lon": 87.2867
+ },
+ "wiki:Vikramshila Gangetic Dolphin Sanctuary": {
+  "lat": 25.26961111,
+  "lon": 87.02630556
+ },
+ "wiki:Arrah": {
+  "lat": 25.55138889,
+  "lon": 84.66027778
+ },
+ "wiki:Buxar": {
+  "lat": 25.56666667,
+  "lon": 83.98333333
+ },
+ "wiki:Chausa": {
+  "lat": 25.5075447,
+  "lon": 83.8823147
+ },
+ "wiki:Chandradhari Museum": {
+  "lat": 26.1522246,
+  "lon": 85.906385
+ },
+ "wiki:Kusheshwar Asthan": {
+  "lat": 25.79611111,
+  "lon": 86.285
+ },
+ "wiki:Kesaria Stupa": {
+  "lat": 26.33414,
+  "lon": 84.854762
+ },
+ "wiki:Motihari": {
+  "lat": 26.65,
+  "lon": 84.91666667
+ },
+ "wiki:Areraj": {
+  "lat": 26.55031,
+  "lon": 84.68013
+ },
+ "wiki:Mahabodhi Temple": {
+  "lat": 24.696,
+  "lon": 84.9913
+ },
+ "wiki:Bodh Gaya": {
+  "lat": 24.695,
+  "lon": 84.9925
+ },
+ "wiki:Vishnupad Temple": {
+  "lat": 24.61027778,
+  "lon": 85.00916667
+ },
+ "wiki:Thawe": {
+  "lat": 26.4389,
+  "lon": 84.3949
+ },
+ "wiki:Gopalganj, Bihar": {
+  "lat": 26.47,
+  "lon": 84.43
+ },
+ "wiki:Nagi Dam Bird Sanctuary": {
+  "lat": 24.8175,
+  "lon": 86.4
+ },
+ "wiki:Barabar Caves": {
+  "lat": 25.005,
+  "lon": 85.063
+ },
+ "wiki:Jehanabad": {
+  "lat": 25.2125,
+  "lon": 84.98527778
+ },
+ "wiki:Mundeshwari Temple": {
+  "lat": 24.9833958,
+  "lon": 83.5646939
+ },
+ "wiki:Kaimur Range": {
+  "lat": 24.58333333,
+  "lon": 82.06666667
+ },
+ "wiki:Kaimur Wildlife Sanctuary": {
+  "lat": 25.05,
+  "lon": 83.5
+ },
+ "wiki:Manihari": {
+  "lat": 25.35,
+  "lon": 87.63
+ },
+ "wiki:Katihar": {
+  "lat": 25.53,
+  "lon": 87.58
+ },
+ "wiki:Khagaria": {
+  "lat": 25.50833333,
+  "lon": 86.47416667
+ },
+ "wiki:Bagmati River": {
+  "lat": 25.73225,
+  "lon": 86.36472222
+ },
+ "wiki:Kishanganj": {
+  "lat": 26.0986025,
+  "lon": 87.94528083
+ },
+ "wiki:Mahananda River": {
+  "lat": 24.49,
+  "lon": 88.30388889
+ },
+ "wiki:Lakhisarai": {
+  "lat": 25.16777778,
+  "lon": 86.09444444
+ },
+ "wiki:Kiul River": {
+  "lat": 25.27805556,
+  "lon": 86.135
+ },
+ "wiki:Madhepura": {
+  "lat": 25.92,
+  "lon": 86.792
+ },
+ "wiki:Madhubani, Bihar": {
+  "lat": 26.359551,
+  "lon": 86.068915
+ },
+ "wiki:Munger Fort": {
+  "lat": 25.3803,
+  "lon": 86.4658
+ },
+ "wiki:Sita Kund": {
+  "lat": 26.586453,
+  "lon": 85.466757
+ },
+ "wiki:Muzaffarpur": {
+  "lat": 26.1225,
+  "lon": 85.39055556
+ },
+ "wiki:Nalanda mahavihara": {
+  "lat": 25.136797222222,
+  "lon": 85.443827777778
+ },
+ "wiki:Rajgir": {
+  "lat": 25.03,
+  "lon": 85.42
+ },
+ "wiki:Vishwa Shanti Stupa": {
+  "lat": 25.01222222,
+  "lon": 85.74583333
+ },
+ "wiki:Pawapuri": {
+  "lat": 25.091666666667,
+  "lon": 85.538888888889
+ },
+ "wiki:Kakolat Falls": {
+  "lat": 24.699722222222,
+  "lon": 85.628333333333
+ },
+ "wiki:Nawada": {
+  "lat": 24.88666667,
+  "lon": 85.54333333
+ },
+ "wiki:Golghar": {
+  "lat": 25.6203374,
+  "lon": 85.1394483
+ },
+ "wiki:Bihar Museum": {
+  "lat": 25.6081,
+  "lon": 85.121
+ },
+ "wiki:Patna Museum": {
+  "lat": 25.611111111111,
+  "lon": 85.143888888889
+ },
+ "wiki:Takht Sri Patna Sahib": {
+  "lat": 25.59598256,
+  "lon": 85.23000152
+ },
+ "wiki:Gandhi Maidan": {
+  "lat": 25.607991666667,
+  "lon": 85.167516666667
+ },
+ "wiki:Agam Kuan": {
+  "lat": 25.59805556,
+  "lon": 85.19666667
+ },
+ "wiki:Purnia": {
+  "lat": 25.778,
+  "lon": 87.476
+ },
+ "wiki:Banmankhi": {
+  "lat": 25.8833,
+  "lon": 87.1833
+ },
+ "wiki:Rohtasgarh": {
+  "lat": 24.61666667,
+  "lon": 83.91666667
+ },
+ "wiki:Sher Shah Suri Tomb": {
+  "lat": 24.9481,
+  "lon": 84.0092
+ },
+ "wiki:Shergarh Fort": {
+  "lat": 24.82785235,
+  "lon": 83.72817241
+ },
+ "wiki:Mahishi": {
+  "lat": 25.8543767,
+  "lon": 86.4650201
+ },
+ "wiki:Saharsa": {
+  "lat": 25.88,
+  "lon": 86.6
+ },
+ "wiki:Samastipur": {
+  "lat": 25.862931,
+  "lon": 85.781064
+ },
+ "wiki:Vidyapati Nagar": {
+  "lat": 25.633193124638495,
+  "lon": 85.7895246505938
+ },
+ "wiki:Sonepur Cattle Fair": {
+  "lat": 25.69,
+  "lon": 85.18
+ },
+ "wiki:Chirand": {
+  "lat": 25.74088411,
+  "lon": 84.81987919
+ },
+ "wiki:Chhapra": {
+  "lat": 25.7848,
+  "lon": 84.7274
+ },
+ "wiki:Sheikhpura": {
+  "lat": 25.14027778,
+  "lon": 85.85083333
+ },
+ "wiki:Barbigha": {
+  "lat": 25.22083333,
+  "lon": 85.73166667
+ },
+ "wiki:Sheohar": {
+  "lat": 26.51408,
+  "lon": 85.297081
+ },
+ "wiki:Sitamarhi": {
+  "lat": 26.59416667,
+  "lon": 85.50055556
+ },
+ "wiki:Ziradei": {
+  "lat": 26.23611111,
+  "lon": 84.24805556
+ },
+ "wiki:Siwan, Bihar": {
+  "lat": 26.22,
+  "lon": 84.36
+ },
+ "wiki:Supaul": {
+  "lat": 26.126,
+  "lon": 86.605
+ },
+ "wiki:Vaishali (ancient city)": {
+  "lat": 26.0137,
+  "lon": 85.109
+ },
+ "wiki:Hajipur": {
+  "lat": 25.6925,
+  "lon": 85.2084
+ },
+ "wiki:Valmiki National Park": {
+  "lat": 27.33166667,
+  "lon": 84.1625
+ },
+ "wiki:Gandak River": {
+  "lat": 25.6525,
+  "lon": 85.18444444
+ },
+ "wiki:Bettiah": {
+  "lat": 26.80138889,
+  "lon": 84.50277778
+ },
+ "wiki:Amaravati": {
+  "lat": 16.5131,
+  "lon": 80.5165
+ },
+ "wiki:Araku Valley": {
+  "lat": 18.3333,
+  "lon": 82.8667
+ },
+ "wiki:Tirumala Venkateswara Temple": {
+  "lat": 13.68325,
+  "lon": 79.34719444
+ },
+ "wiki:Rushikonda Beach": {
+  "lat": 17.7825201,
+  "lon": 83.3851154
+ },
+ "wiki:Borra Caves": {
+  "lat": 18.16666667,
+  "lon": 83
+ },
+ "wiki:Gandikota": {
+  "lat": 14.81472222,
+  "lon": 78.28666667
+ },
+ "wiki:Papikonda National Park": {
+  "lat": 17.483,
+  "lon": 81.4856
+ },
+ "wiki:Itanagar": {
+  "lat": 27.1,
+  "lon": 93.62
+ },
+ "wiki:Tawang": {
+  "lat": 27.58833333,
+  "lon": 91.86527778
+ },
+ "wiki:Tawang Monastery": {
+  "lat": 27.58638889,
+  "lon": 91.8575
+ },
+ "wiki:Ziro": {
+  "lat": 27.54166667,
+  "lon": 93.81611111
+ },
+ "wiki:Namdapha National Park": {
+  "lat": 27.48333333,
+  "lon": 96.38333333
+ },
+ "wiki:Bomdila": {
+  "lat": 27.265,
+  "lon": 92.42
+ },
+ "wiki:Dispur": {
+  "lat": 26.13972222,
+  "lon": 91.7925
+ },
+ "wiki:Kaziranga National Park": {
+  "lat": 26.66666667,
+  "lon": 93.35
+ },
+ "wiki:Kamakhya Temple": {
+  "lat": 26.166426,
+  "lon": 91.705509
+ },
+ "wiki:Majuli": {
+  "lat": 27,
+  "lon": 94.21666667
+ },
+ "wiki:Manas National Park": {
+  "lat": 26.71666667,
+  "lon": 90.93333333
+ },
+ "wiki:Sivasagar": {
+  "lat": 26.9889,
+  "lon": 94.639
+ },
+ "wiki:Haflong": {
+  "lat": 25.169,
+  "lon": 93.016
+ },
+ "wiki:Patna": {
+  "lat": 25.59388889,
+  "lon": 85.1375
+ },
+ "wiki:Raipur": {
+  "lat": 21.24444444,
+  "lon": 81.63055556
+ },
+ "wiki:Chitrakote Falls": {
+  "lat": 19.206497222222,
+  "lon": 81.699977777778
+ },
+ "wiki:Mainpat": {
+  "lat": 22.837,
+  "lon": 83.315
+ },
+ "wiki:Kanger Ghati National Park": {
+  "lat": 18.76666667,
+  "lon": 81.98333333
+ },
+ "wiki:Bhoramdeo Temple": {
+  "lat": 22.116,
+  "lon": 81.148
+ },
+ "wiki:Panaji": {
+  "lat": 15.49888889,
+  "lon": 73.82777778
+ },
+ "wiki:Baga Beach": {
+  "lat": 15.55888889,
+  "lon": 73.75333333
+ },
+ "wiki:Palolem": {
+  "lat": 15.00888889,
+  "lon": 74.02277778
+ },
+ "wiki:Basilica of Bom Jesus": {
+  "lat": 15.50087222,
+  "lon": 73.91151111
+ },
+ "wiki:Dudhsagar Falls": {
+  "lat": 15.31277,
+  "lon": 74.31416
+ },
+ "wiki:Fort Aguada": {
+  "lat": 15.488,
+  "lon": 73.763
+ },
+ "wiki:Anjuna": {
+  "lat": 15.5947625,
+  "lon": 73.75092389
+ },
+ "wiki:Gandhinagar": {
+  "lat": 23.223,
+  "lon": 72.65
+ },
+ "wiki:Statue of Unity": {
+  "lat": 21.838,
+  "lon": 73.7191
+ },
+ "wiki:Rann of Kutch": {
+  "lat": 24.08638889,
+  "lon": 70.63777778
+ },
+ "wiki:Gir National Park": {
+  "lat": 21.13555556,
+  "lon": 70.79666667
+ },
+ "wiki:Somnath temple": {
+  "lat": 20.88802778,
+  "lon": 70.40138889
+ },
+ "wiki:Sabarmati Ashram": {
+  "lat": 23.06,
+  "lon": 72.580833
+ },
+ "wiki:Saputara": {
+  "lat": 20.57972222,
+  "lon": 73.74666667
+ },
+ "wiki:Dwarkadhish Temple": {
+  "lat": 22.23788611,
+  "lon": 68.96756111
+ },
+ "wiki:Chandigarh": {
+  "lat": 30.7333,
+  "lon": 76.7797
+ },
+ "wiki:Kurukshetra": {
+  "lat": 29.965717,
+  "lon": 76.837006
+ },
+ "wiki:Sultanpur National Park": {
+  "lat": 28.4623,
+  "lon": 76.8899
+ },
+ "wiki:Morni Hills": {
+  "lat": 30.7,
+  "lon": 77.08333333
+ },
+ "wiki:Kingdom of Dreams": {
+  "lat": 28.46805556,
+  "lon": 77.06916667
+ },
+ "wiki:Pinjore Gardens": {
+  "lat": 30.79330556,
+  "lon": 76.91329167
+ },
+ "wiki:Shimla": {
+  "lat": 31.10333333,
+  "lon": 77.17222222
+ },
+ "wiki:Manali, Himachal Pradesh": {
+  "lat": 32.243177,
+  "lon": 77.189246
+ },
+ "wiki:Dharamshala": {
+  "lat": 32.21527778,
+  "lon": 76.31861111
+ },
+ "wiki:Dalhousie, Himachal Pradesh": {
+  "lat": 32.53,
+  "lon": 75.98
+ },
+ "wiki:Spiti Valley": {
+  "lat": 32.24694444,
+  "lon": 78.05222222
+ },
+ "wiki:Kasauli": {
+  "lat": 30.9,
+  "lon": 76.96
+ },
+ "wiki:Hadimba Temple": {
+  "lat": 32.24228,
+  "lon": 77.187366
+ },
+ "wiki:Ranchi": {
+  "lat": 23.36,
+  "lon": 85.33
+ },
+ "wiki:Hundru Falls": {
+  "lat": 23.45,
+  "lon": 85.65
+ },
+ "wiki:Netarhat": {
+  "lat": 23.47527778,
+  "lon": 84.26722222
+ },
+ "wiki:Betla National Park": {
+  "lat": 23.87,
+  "lon": 84.19
+ },
+ "wiki:Baidyanath Temple": {
+  "lat": 24.4925,
+  "lon": 86.7
+ },
+ "wiki:Parasnath Hills": {
+  "lat": 23.9634,
+  "lon": 86.129
+ },
+ "wiki:Dassam Falls": {
+  "lat": 23.143358,
+  "lon": 85.466441
+ },
+ "wiki:Bangalore": {
+  "lat": 12.97888889,
+  "lon": 77.59166667
+ },
+ "wiki:Hampi": {
+  "lat": 15.33444444,
+  "lon": 76.46222222
+ },
+ "wiki:Mysore Palace": {
+  "lat": 12.30388889,
+  "lon": 76.65444444
+ },
+ "wiki:Kodagu district": {
+  "lat": 12.4208,
+  "lon": 75.7397
+ },
+ "wiki:Jog Falls": {
+  "lat": 14.23,
+  "lon": 74.81277777777778
+ },
+ "wiki:Chikmagalur": {
+  "lat": 13.325246,
+  "lon": 75.792399
+ },
+ "wiki:Bandipur National Park": {
+  "lat": 11.66166667,
+  "lon": 76.62722222
+ },
+ "wiki:Thiruvananthapuram": {
+  "lat": 8.52411111,
+  "lon": 76.93661111
+ },
+ "wiki:Munnar": {
+  "lat": 10.08916667,
+  "lon": 77.05972222
+ },
+ "wiki:Alappuzha": {
+  "lat": 9.49,
+  "lon": 76.33
+ },
+ "wiki:Varkala": {
+  "lat": 8.7432986,
+  "lon": 76.6968401
+ },
+ "wiki:Periyar National Park": {
+  "lat": 9.5775,
+  "lon": 77.18
+ },
+ "wiki:Kovalam": {
+  "lat": 8.4004,
+  "lon": 76.9787
+ },
+ "wiki:Wayanad district": {
+  "lat": 11.6264,
+  "lon": 76.0889
+ },
+ "wiki:Padmanabhaswamy Temple": {
+  "lat": 8.48277778,
+  "lon": 76.94361111
+ },
+ "wiki:Bhopal": {
+  "lat": 23.2589,
+  "lon": 77.4125
+ },
+ "wiki:Khajuraho Group of Monuments": {
+  "lat": 24.854422,
+  "lon": 79.921427
+ },
+ "wiki:Kanha Tiger Reserve": {
+  "lat": 22.2275,
+  "lon": 80.645
+ },
+ "wiki:Pachmarhi": {
+  "lat": 22.4667,
+  "lon": 78.411
+ },
+ "wiki:Sanchi": {
+  "lat": 23.479223,
+  "lon": 77.739683
+ },
+ "wiki:Gwalior Fort": {
+  "lat": 26.2303,
+  "lon": 78.1689
+ },
+ "wiki:Bandhavgarh National Park": {
+  "lat": 23.69944444,
+  "lon": 80.96194444
+ },
+ "wiki:Mahakaleshwar Jyotirlinga": {
+  "lat": 23.18277778,
+  "lon": 75.76833333
+ },
+ "wiki:Mumbai": {
+  "lat": 19.07611111,
+  "lon": 72.8775
+ },
+ "wiki:Ajanta Caves": {
+  "lat": 20.55333333,
+  "lon": 75.70027778
+ },
+ "wiki:Ellora Caves": {
+  "lat": 20.0268,
+  "lon": 75.1771
+ },
+ "wiki:Gateway of India": {
+  "lat": 18.92198263,
+  "lon": 72.83465811
+ },
+ "wiki:Mahabaleshwar": {
+  "lat": 17.925,
+  "lon": 73.6575
+ },
+ "wiki:Lonavala": {
+  "lat": 18.74806,
+  "lon": 73.40722
+ },
+ "wiki:Alibag": {
+  "lat": 18.64383194,
+  "lon": 72.87313278
+ },
+ "wiki:Shirdi": {
+  "lat": 19.77,
+  "lon": 74.48
+ },
+ "wiki:Imphal": {
+  "lat": 24.8074,
+  "lon": 93.9384
+ },
+ "wiki:Loktak Lake": {
+  "lat": 24.55,
+  "lon": 93.78333333
+ },
+ "wiki:Keibul Lamjao National Park": {
+  "lat": 24.5,
+  "lon": 93.76666667
+ },
+ "wiki:Kangla Fort": {
+  "lat": 24.808,
+  "lon": 93.94
+ },
+ "wiki:Ukhrul": {
+  "lat": 25.09672833,
+  "lon": 94.36172778
+ },
+ "wiki:Moirang": {
+  "lat": 24.5,
+  "lon": 93.77
+ },
+ "wiki:Shillong": {
+  "lat": 25.58222222,
+  "lon": 91.89444444
+ },
+ "wiki:Cherrapunji": {
+  "lat": 25.284,
+  "lon": 91.721
+ },
+ "wiki:Dawki": {
+  "lat": 25.18333333,
+  "lon": 92.01666667
+ },
+ "wiki:Mawlynnong": {
+  "lat": 25.19972222,
+  "lon": 91.93166667
+ },
+ "wiki:Nohkalikai Falls": {
+  "lat": 25.27555556,
+  "lon": 91.68666667
+ },
+ "wiki:Aizawl": {
+  "lat": 23.733,
+  "lon": 92.718
+ },
+ "wiki:Phawngpui": {
+  "lat": 22.6315,
+  "lon": 93.0388
+ },
+ "wiki:Tam Dil": {
+  "lat": 23.7389,
+  "lon": 92.9528
+ },
+ "wiki:Champhai": {
+  "lat": 23.456,
+  "lon": 93.329
+ },
+ "wiki:Dampa Tiger Reserve": {
+  "lat": 23.56666667,
+  "lon": 92.36666667
+ },
+ "wiki:Solomon's Temple, Aizawl": {
+  "lat": 23.7479,
+  "lon": 92.6884
+ },
+ "wiki:Kohima": {
+  "lat": 25.67,
+  "lon": 94.1
+ },
+ "wiki:Dzükou Valley": {
+  "lat": 25.553329,
+  "lon": 94.067065
+ },
+ "wiki:Kisama Heritage Village": {
+  "lat": 25.616182,
+  "lon": 94.114627
+ },
+ "wiki:Kohima War Cemetery": {
+  "lat": 25.6676093,
+  "lon": 94.1029403
+ },
+ "wiki:Mokokchung": {
+  "lat": 26.32,
+  "lon": 94.5
+ },
+ "wiki:Japfü": {
+  "lat": 25.5975,
+  "lon": 94.06666667
+ },
+ "wiki:Bhubaneswar": {
+  "lat": 20.27,
+  "lon": 85.84
+ },
+ "wiki:Konark Sun Temple": {
+  "lat": 19.8875,
+  "lon": 86.09472222
+ },
+ "wiki:Jagannath Temple, Puri": {
+  "lat": 19.80472222,
+  "lon": 85.81833333
+ },
+ "wiki:Chilika Lake": {
+  "lat": 19.71666667,
+  "lon": 85.31666667
+ },
+ "wiki:Simlipal National Park": {
+  "lat": 21.83333333,
+  "lon": 86.33333333
+ },
+ "wiki:Puri Beach": {
+  "lat": 19.81,
+  "lon": 85.83
+ },
+ "wiki:Lingaraja Temple": {
+  "lat": 20.23833333,
+  "lon": 85.83361111
+ },
+ "wiki:Golden Temple": {
+  "lat": 31.62,
+  "lon": 74.87638889
+ },
+ "wiki:Wagah": {
+  "lat": 31.60472222,
+  "lon": 74.57305556
+ },
+ "wiki:Jallianwala Bagh": {
+  "lat": 31.620521,
+  "lon": 74.880565
+ },
+ "wiki:Anandpur Sahib": {
+  "lat": 31.234961,
+  "lon": 76.498808
+ },
+ "wiki:Qila Mubarak, Patiala": {
+  "lat": 30.32427431,
+  "lon": 76.40075781
+ },
+ "wiki:Jaipur": {
+  "lat": 26.915,
+  "lon": 75.82
+ },
+ "wiki:Amber Fort": {
+  "lat": 26.9859,
+  "lon": 75.8507
+ },
+ "wiki:Jaisalmer Fort": {
+  "lat": 26.9127,
+  "lon": 70.9126
+ },
+ "wiki:Lake Pichola": {
+  "lat": 24.572,
+  "lon": 73.679
+ },
+ "wiki:Mehrangarh": {
+  "lat": 26.29805556,
+  "lon": 73.01888889
+ },
+ "wiki:Mount Abu": {
+  "lat": 24.5925,
+  "lon": 72.7083
+ },
+ "wiki:Ranthambore National Park": {
+  "lat": 26.01733,
+  "lon": 76.50257
+ },
+ "wiki:Pushkar": {
+  "lat": 26.487652,
+  "lon": 74.555922
+ },
+ "wiki:Gangtok": {
+  "lat": 27.33,
+  "lon": 88.62
+ },
+ "wiki:Tsongmo Lake": {
+  "lat": 27.37527778,
+  "lon": 88.76388889
+ },
+ "wiki:Nathu La": {
+  "lat": 27.38681,
+  "lon": 88.83095
+ },
+ "wiki:Rumtek Monastery": {
+  "lat": 27.28861111,
+  "lon": 88.56138889
+ },
+ "wiki:Pelling": {
+  "lat": 27.18,
+  "lon": 88.14
+ },
+ "wiki:Yumthang Valley": {
+  "lat": 27.8268,
+  "lon": 88.6959
+ },
+ "wiki:Gurudongmar Lake": {
+  "lat": 28.02,
+  "lon": 88.71
+ },
+ "wiki:Chennai": {
+  "lat": 13.0825,
+  "lon": 80.275
+ },
+ "wiki:Meenakshi Temple": {
+  "lat": 9.9197,
+  "lon": 78.1194
+ },
+ "wiki:Ooty": {
+  "lat": 11.41,
+  "lon": 76.7
+ },
+ "wiki:Kodaikanal": {
+  "lat": 10.23,
+  "lon": 77.48
+ },
+ "wiki:Mahabalipuram": {
+  "lat": 12.61972222,
+  "lon": 80.19444444
+ },
+ "wiki:Brihadisvara Temple, Thanjavur": {
+  "lat": 10.78277778,
+  "lon": 79.13166667
+ },
+ "wiki:Kanyakumari": {
+  "lat": 8.0883,
+  "lon": 77.5385
+ },
+ "wiki:Marina Beach": {
+  "lat": 13.05418,
+  "lon": 80.28368
+ },
+ "wiki:Hyderabad": {
+  "lat": 17.36166667,
+  "lon": 78.47472222
+ },
+ "wiki:Charminar": {
+  "lat": 17.36163,
+  "lon": 78.47467
+ },
+ "wiki:Golconda Fort": {
+  "lat": 17.38305556,
+  "lon": 78.40111111
+ },
+ "wiki:Ramoji Film City": {
+  "lat": 17.252,
+  "lon": 78.681
+ },
+ "wiki:Ramappa Temple": {
+  "lat": 18.25916667,
+  "lon": 79.94333333
+ },
+ "wiki:Hussain Sagar": {
+  "lat": 17.42477,
+  "lon": 78.47332
+ },
+ "wiki:Salar Jung Museum": {
+  "lat": 17.371426,
+  "lon": 78.480347
+ },
+ "wiki:Agartala": {
+  "lat": 23.83138889,
+  "lon": 91.28694444
+ },
+ "wiki:Ujjayanta Palace": {
+  "lat": 23.8374,
+  "lon": 91.2827
+ },
+ "wiki:Neermahal": {
+  "lat": 23.506665,
+  "lon": 91.315441
+ },
+ "wiki:Unakoti": {
+  "lat": 24.31666667,
+  "lon": 92.06666667
+ },
+ "wiki:Tripura Sundari Temple": {
+  "lat": 23.50888888888889,
+  "lon": 91.49805555555555
+ },
+ "wiki:Sepahijala Wildlife Sanctuary": {
+  "lat": 23.66444444,
+  "lon": 91.31166667
+ },
+ "wiki:Lucknow": {
+  "lat": 26.85,
+  "lon": 80.95
+ },
+ "wiki:Taj Mahal": {
+  "lat": 27.175,
+  "lon": 78.0419
+ },
+ "wiki:Varanasi": {
+  "lat": 25.31888889,
+  "lon": 83.01277778
+ },
+ "wiki:Fatehpur Sikri": {
+  "lat": 27.091,
+  "lon": 77.661
+ },
+ "wiki:Bara Imambara": {
+  "lat": 26.86916667,
+  "lon": 80.91277778
+ },
+ "wiki:Sarnath": {
+  "lat": 25.378,
+  "lon": 83.0251
+ },
+ "wiki:Agra Fort": {
+  "lat": 27.179542,
+  "lon": 78.021101
+ },
+ "wiki:Dehradun": {
+  "lat": 30.345,
+  "lon": 78.029
+ },
+ "wiki:Nainital": {
+  "lat": 29.39194444,
+  "lon": 79.45416667
+ },
+ "wiki:Mussoorie": {
+  "lat": 30.45,
+  "lon": 78.08
+ },
+ "wiki:Rishikesh": {
+  "lat": 30.10833333,
+  "lon": 78.29722222
+ },
+ "wiki:Jim Corbett National Park": {
+  "lat": 29.54861111,
+  "lon": 78.93527778
+ },
+ "wiki:Auli, India": {
+  "lat": 30.52892,
+  "lon": 79.57026
+ },
+ "wiki:Valley of Flowers National Park": {
+  "lat": 30.73,
+  "lon": 79.6175
+ },
+ "wiki:Kedarnath Temple": {
+  "lat": 30.733335,
+  "lon": 79.066659
+ },
+ "wiki:Kolkata": {
+  "lat": 22.5675,
+  "lon": 88.37
+ },
+ "wiki:Darjeeling": {
+  "lat": 27.0375,
+  "lon": 88.26305556
+ },
+ "wiki:Sundarbans National Park": {
+  "lat": 21.838,
+  "lon": 88.8852
+ },
+ "wiki:Victoria Memorial, Kolkata": {
+  "lat": 22.5449,
+  "lon": 88.3425
+ },
+ "wiki:Digha": {
+  "lat": 21.6384,
+  "lon": 87.5096
+ },
+ "wiki:Dakshineswar Kali Temple": {
+  "lat": 22.655,
+  "lon": 88.35777778
+ },
+ "wiki:Shantiniketan": {
+  "lat": 23.68,
+  "lon": 87.68
+ },
+ "wiki:Port Blair": {
+  "lat": 11.66833333,
+  "lon": 92.73777778
+ },
+ "wiki:Radhanagar Beach": {
+  "lat": 11.982,
+  "lon": 92.964
+ },
+ "wiki:Cellular Jail": {
+  "lat": 11.675,
+  "lon": 92.748
+ },
+ "wiki:Havelock Island": {
+  "lat": 11.96,
+  "lon": 93
+ },
+ "wiki:Neil Island": {
+  "lat": 11.83,
+  "lon": 93.04
+ },
+ "wiki:Baratang Island": {
+  "lat": 12.18,
+  "lon": 92.8
+ },
+ "wiki:Rock Garden of Chandigarh": {
+  "lat": 30.752,
+  "lon": 76.807
+ },
+ "wiki:Sukhna Lake": {
+  "lat": 30.73333333,
+  "lon": 76.81666667
+ },
+ "wiki:Zakir Hussain Rose Garden": {
+  "lat": 30.74611111,
+  "lon": 76.78194444
+ },
+ "wiki:Chandigarh Capitol Complex": {
+  "lat": 30.75916667,
+  "lon": 76.80472222
+ },
+ "wiki:Government Museum and Art Gallery, Chandigarh": {
+  "lat": 30.74888889,
+  "lon": 76.7875
+ },
+ "wiki:Daman, Daman and Diu": {
+  "lat": 20.41687528,
+  "lon": 72.83828389
+ },
+ "wiki:Diu Fort": {
+  "lat": 20.714789,
+  "lon": 70.996031
+ },
+ "wiki:Nagoa Beach": {
+  "lat": 20.70527778,
+  "lon": 70.91583333
+ },
+ "wiki:Silvassa": {
+  "lat": 20.2708162,
+  "lon": 73.0049524
+ },
+ "wiki:St. Paul's Church, Diu": {
+  "lat": 20.7149,
+  "lon": 70.9906
+ },
+ "wiki:New Delhi": {
+  "lat": 28.6139,
+  "lon": 77.2089
+ },
+ "wiki:Red Fort": {
+  "lat": 28.65583333,
+  "lon": 77.24083333
+ },
+ "wiki:Qutb Minar": {
+  "lat": 28.524355,
+  "lon": 77.185248
+ },
+ "wiki:India Gate": {
+  "lat": 28.61286389,
+  "lon": 77.22930556
+ },
+ "wiki:Lotus Temple": {
+  "lat": 28.553328,
+  "lon": 77.258456
+ },
+ "wiki:Humayun's Tomb": {
+  "lat": 28.59327778,
+  "lon": 77.25069444
+ },
+ "wiki:Akshardham (Delhi)": {
+  "lat": 28.6125,
+  "lon": 77.27722222
+ },
+ "wiki:National Museum, New Delhi": {
+  "lat": 28.611811,
+  "lon": 77.219261
+ },
+ "wiki:Srinagar": {
+  "lat": 34.09,
+  "lon": 74.79
+ },
+ "wiki:Dal Lake": {
+  "lat": 34.12,
+  "lon": 74.87
+ },
+ "wiki:Gulmarg": {
+  "lat": 34.05,
+  "lon": 74.38
+ },
+ "wiki:Pahalgam": {
+  "lat": 34.01,
+  "lon": 75.19
+ },
+ "wiki:Sonamarg": {
+  "lat": 34.30146,
+  "lon": 75.29252
+ },
+ "wiki:Vaishno Devi Temple": {
+  "lat": 33.0299,
+  "lon": 74.9482
+ },
+ "wiki:Shalimar Bagh, Srinagar": {
+  "lat": 34.14235556,
+  "lon": 74.86291111
+ },
+ "wiki:Leh": {
+  "lat": 34.15286722,
+  "lon": 77.57726167
+ },
+ "wiki:Pangong Tso": {
+  "lat": 33.71794167,
+  "lon": 78.8968
+ },
+ "wiki:Nubra Valley": {
+  "lat": 34.6,
+  "lon": 77.7
+ },
+ "wiki:Hemis Monastery": {
+  "lat": 33.912475,
+  "lon": 77.70283333
+ },
+ "wiki:Leh Palace": {
+  "lat": 34.16628,
+  "lon": 77.58639
+ },
+ "wiki:Tso Moriri": {
+  "lat": 32.9,
+  "lon": 78.3
+ },
+ "wiki:Kavaratti": {
+  "lat": 10.57,
+  "lon": 72.64
+ },
+ "wiki:Agatti Island": {
+  "lat": 10.85,
+  "lon": 72.19
+ },
+ "wiki:Bangaram Atoll": {
+  "lat": 10.95,
+  "lon": 72.29
+ },
+ "wiki:Minicoy": {
+  "lat": 8.275,
+  "lon": 73.052777777778
+ },
+ "wiki:Kadmat Island": {
+  "lat": 11.223,
+  "lon": 72.776
+ },
+ "wiki:Pondicherry": {
+  "lat": 11.93401361,
+  "lon": 79.82902833
+ },
+ "wiki:Promenade Beach": {
+  "lat": 11.9325,
+  "lon": 79.83583333
+ },
+ "wiki:Auroville": {
+  "lat": 12.00694444,
+  "lon": 79.81055556
+ },
+ "wiki:Sri Aurobindo Ashram": {
+  "lat": 11.936708,
+  "lon": 79.834039
+ },
+ "wiki:Karaikal": {
+  "lat": 10.9217425,
+  "lon": 79.83278722
+ },
+ "wiki:Basilica of the Sacred Heart of Jesus, Puducherry": {
+  "lat": 11.92626,
+  "lon": 79.82704
+ },
+ "wiki:Jaimangla Garh Temple": {
+  "lat": 25.5922,
+  "lon": 86.16128
+ },
+ "wiki:Jagdispur, Bhojpur, Bihar": {
+  "lat": 25.46666667,
+  "lon": 84.41666667
+ },
+ "wiki:Singheshwar Sthan": {
+  "lat": 25.983646,
+  "lon": 86.795517
+ },
+ "wiki:Gokarna, Karnataka": {
+  "lat": 14.55,
+  "lon": 74.31667
+ }
+}
